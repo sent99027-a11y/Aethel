@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="{{ lang_code }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ lang.brand }} | {{ lang.tagline }}</title>
+    <meta name="description" content="{{ lang.hero_subtitle }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-deep: #050a06;
+            --forest-mist: rgba(20, 40, 25, 0.8);
+            --leaf-green: #2d5a27;
+            --emerald: #10b981;
+            --moss: #4d7c0f;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--forest-deep);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Apple-style Blur & Depth */
+        .glass-panel {
+            background: var(--forest-mist);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Organic Background Shapes */
+        .organic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, #0a1f10 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, #061a0c 0%, transparent 40%);
+        }
+        .leaf-shape {
+            position: absolute;
+            background: linear-gradient(135deg, var(--leaf-green), transparent);
+            filter: blur(80px);
+            border-radius: 50% 0 50% 0;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        /* Custom UI Elements */
+        .aethel-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .aethel-input:focus {
+            border-color: var(--emerald);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+        .aethel-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+        .aethel-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4);
+        }
+        .progress-leaf {
+            background: linear-gradient(90deg, #065f46, #10b981);
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-500/30">
+    <div class="organic-bg"></div>
+    <div class="leaf-shape w-[600px] h-[600px] -top-40 -left-40"></div>
+    <div class="leaf-shape w-[500px] h-[500px] bottom-0 right-0" style="border-radius: 0 50% 0 50%"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-white/5 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-center items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-700 rounded-xl flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-forest-deep" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/>
+                    </svg>
+                </div>
+                <span class="text-2xl font-bold tracking-tighter text-white">{{ lang.brand }}</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-20 relative">
+        <!-- Hero -->
+        <div class="text-center mb-16 space-y-6">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+                {% autoescape false %}{{ lang.hero_title }}{% endautoescape %}
+            </h1>
+            <p class="text-lg md:text-xl text-white/40 max-w-xl mx-auto font-light leading-relaxed">
+                {{ lang.hero_subtitle }}
+            </p>
+        </div>
+
+        <!-- Download Card -->
+        <div class="glass-panel rounded-[32px] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 blur-[100px] rounded-full"></div>
+            
+            <form id="downloadForm" class="space-y-10 relative z-10">
+                <div class="space-y-4">
+                    <label class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-500/80 px-1">{{ lang.brand }} Essence</label>
+                    <input type="url" id="url" required 
+                        class="aethel-input w-full px-6 py-5 rounded-2xl text-lg text-white placeholder:text-white/20 outline-none" 
+                        placeholder="{{ lang.input_placeholder }}">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <label class="relative group cursor-pointer">
+                        <input type="radio" name="format" value="MP3" class="peer sr-only" checked>
+                        <div class="p-6 rounded-2xl aethel-input peer-checked:border-emerald-500 peer-checked:bg-emerald-500/5 transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-lg font-semibold">{{ lang.format_mp3 }}</span>
+                                <div class="w-5 h-5 rounded-full border-2 border-white/20 peer-checked:border-emerald-500 flex items-center justify-center">
+                                    <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-white/40">{{ lang.format_mp3_desc }}</p>
+                        </div>
+                    </label>
+
+                    <label class="relative group cursor-pointer">
+                        <input type="radio" name="format" value="MP4" class="peer sr-only">
+                        <div class="p-6 rounded-2xl aethel-input peer-checked:border-emerald-500 peer-checked:bg-emerald-500/5 transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-lg font-semibold">{{ lang.format_mp4 }}</span>
+                                <div class="w-5 h-5 rounded-full border-2 border-white/20 peer-checked:border-emerald-500 flex items-center justify-center">
+                                    <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-white/40">{{ lang.format_mp4_desc }}</p>
+                        </div>
+                    </label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="aethel-btn w-full py-6 rounded-2xl text-xl font-bold text-forest-deep tracking-tight">
+                    {{ lang.btn_start }}
+                </button>
+            </form>
+
+            <!-- Progress -->
+            <div id="progressSection" class="hidden mt-12 space-y-6 animate-float">
+                <div class="flex justify-between items-end">
+                    <div class="space-y-1">
+                        <span id="statusText" class="text-sm font-bold uppercase tracking-widest text-emerald-400">{{ lang.status_connecting }}</span>
+                        <div class="flex space-x-4 text-xs text-white/40">
+                            <span id="speedText">-- MB/s</span>
+                            <span id="etaText">--:--</span>
+                        </div>
+                    </div>
+                    <span id="percentText" class="text-4xl font-bold tracking-tighter text-white">0%</span>
+                </div>
+                <div class="w-full bg-white/5 h-2.5 rounded-full overflow-hidden">
+                    <div id="progressBar" class="progress-leaf h-full w-0 shadow-[0_0_15px_rgba(16,185,129,0.3)]"></div>
+                </div>
+            </div>
+
+            <!-- Result -->
+            <div id="resultSection" class="hidden mt-12 text-center space-y-8 animate-float">
+                <div class="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
+                    <svg class="w-10 h-10 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-2xl font-bold">{{ lang.status_completed }}</h3>
+                    <p class="text-white/40">{{ lang.hero_subtitle }}</p>
+                </div>
+                <a id="downloadLink" href="#" class="aethel-btn inline-flex items-center px-10 py-5 rounded-2xl text-lg font-bold text-forest-deep">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    {{ lang.btn_save }}
+                </a>
+                <button id="resetBtn" class="block mx-auto text-sm font-medium text-white/30 hover:text-white transition-colors">
+                    {{ lang.new_download }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="mt-32 grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="space-y-4">
+                <div class="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center text-emerald-500 shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="2"/></svg>
+                </div>
+                <h4 class="text-xl font-bold">{{ lang.feature_fast }}</h4>
+                <p class="text-white/40 leading-relaxed">{{ lang.feature_fast }} processing with advanced neural clusters.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center text-emerald-500 shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-width="2"/></svg>
+                </div>
+                <h4 class="text-xl font-bold">{{ lang.feature_secure }}</h4>
+                <p class="text-white/40 leading-relaxed">End-to-end encryption in a zero-log natural environment.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center text-emerald-500 shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-width="2"/></svg>
+                </div>
+                <h4 class="text-xl font-bold">{{ lang.feature_compatible }}</h4>
+                <p class="text-white/40 leading-relaxed">Adapts perfectly to every digital ecosystem.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-12 px-6 mt-20">
+        <div class="max-w-6xl mx-auto flex flex-col md:row justify-between items-center opacity-40 text-sm">
+            <p>&copy; 2026 {{ lang.brand }} Ecosystem. Rooted in Nature.</p>
+            <div class="flex space-x-8 mt-6 md:mt-0">
+                <a href="#" class="hover:underline">Privacy</a>
+                <a href="#" class="hover:underline">Terms</a>
+                <a href="#" class="hover:underline">Nodes</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById('downloadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressSection = document.getElementById('progressSection');
+        const resultSection = document.getElementById('resultSection');
+        const statusText = document.getElementById('statusText');
+        const percentText = document.getElementById('percentText');
+        const progressBar = document.getElementById('progressBar');
+        const speedText = document.getElementById('speedText');
+        const etaText = document.getElementById('etaText');
+        const downloadLink = document.getElementById('downloadLink');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let pollInterval;
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = document.getElementById('url').value;
+            const format = document.querySelector('input[name="format"]:checked').value;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Cultivating...';
+            submitBtn.classList.add('opacity-50');
+            
+            progressSection.classList.remove('hidden');
+            resultSection.classList.add('hidden');
+            
+            statusText.textContent = '{{ lang.status_connecting }}';
+            progressBar.style.width = '0%';
+            percentText.textContent = '0%';
+
+            try {
+                const res = await fetch('/api/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, format })
+                });
+                const data = await res.json();
+                if(data.error) throw new Error(data.error);
+                pollInterval = setInterval(() => checkStatus(data.task_id), 1000);
+            } catch (err) {
+                alert(err.message);
+                resetUI();
+            }
+        });
+
+        async function checkStatus(taskId) {
+            try {
+                const res = await fetch(`/api/status/${taskId}`);
+                const data = await res.json();
+
+                if(data.status === 'downloading') {
+                    statusText.textContent = '{{ lang.status_downloading }}';
+                    let p = data.percent.replace('%', '').trim();
+                    progressBar.style.width = p + '%';
+                    percentText.textContent = p + '%';
+                    speedText.textContent = data.speed;
+                    etaText.textContent = data.eta;
+                } else if(data.status === 'processing') {
+                    statusText.textContent = '{{ lang.status_processing }}';
+                    progressBar.style.width = '100%';
+                } else if(data.status === 'completed') {
+                    clearInterval(pollInterval);
+                    progressSection.classList.add('hidden');
+                    resultSection.classList.remove('hidden');
+                    downloadLink.href = `/api/file/${taskId}`;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '{{ lang.btn_start }}';
+                } else if(data.status === 'error') {
+                    clearInterval(pollInterval);
+                    alert(data.error);
+                    resetUI();
+                }
+            } catch (err) {}
+        }
+
+        function resetUI() {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50');
+            submitBtn.innerHTML = '{{ lang.btn_start }}';
+            progressSection.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            document.getElementById('url').value = '';
+        }
+
+        resetBtn.addEventListener('click', resetUI);
+    </script>
+</body>
+</html>

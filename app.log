@@ -1,0 +1,33 @@
+2026-05-03 18:38:40,363 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.35:8000
+2026-05-03 18:38:40,363 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-03 18:38:42,699 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:38:42] "GET / HTTP/1.1" 200 -
+2026-05-03 18:38:43,288 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:38:43] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2026-05-03 18:44:24,103 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:44:24] "GET / HTTP/1.1" 200 -
+2026-05-03 18:44:24,273 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:44:24] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2026-05-03 18:46:52,519 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.35:8000
+2026-05-03 18:46:52,519 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-03 18:46:58,799 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.35:8000
+2026-05-03 18:46:58,799 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-03 18:47:05,987 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.35:8000
+2026-05-03 18:47:05,987 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-03 18:47:08,242 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:47:08] "GET / HTTP/1.1" 200 -
+2026-05-03 18:47:08,776 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:47:08] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2026-05-03 18:51:22,434 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.1.35:8000
+2026-05-03 18:51:22,434 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-05-03 18:51:25,395 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:51:25] "GET / HTTP/1.1" 200 -
+2026-05-03 18:51:25,555 - werkzeug - INFO - 127.0.0.1 - - [03/May/2026 18:51:25] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
