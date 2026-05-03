@@ -1,0 +1,12 @@
+
+[build]
+  publish = "docs"
+  command = "python build.py"
+
+[functions]
+  directory = "functions"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200

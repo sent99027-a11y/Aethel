@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sent99027-a11y.github.io/Aethel/sitemap.xml

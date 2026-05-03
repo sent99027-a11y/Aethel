@@ -2,79 +2,118 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 import yt_dlp
 import os
+import threading
+import re
+from typing import Optional
 
-def indir():
-    url = url_entry.get()
-    klasor = folder_path.get()
+# Konfigürasyon
+ctk.set_appearance_mode("Dark")
+ctk.set_default_color_theme("green")
+
+class AethelDesktop(ctk.CTk):
+    """Aethel Masaüstü Sürümü - Maksimum Performans ve Modern UI."""
     
-    if not url or not klasor:
-        messagebox.showerror("Hata", "Lütfen hem linki hem de klasörü seçin!")
-        return
+    def __init__(self):
+        super().__init__()
 
-        if format_choice == "MP3":
-            ydl_opts = {
-                'format': 'bestaudio/best',
-                'postprocessors': [{
-                    'key': 'FFmpegExtractAudio',
-                    'preferredcodec': 'mp3',
-                    'preferredquality': '320',
-                }],
-                'outtmpl': f'{klasor}/%(title)s.%(ext)s',
-                'noplaylist': False,
-                'progress_hooks': [self.progress_hook],
-                'quiet': True,
-                'no_warnings': True,
-            }
-        else: # MP4
-            ydl_opts = {
-                'format': 'bestvideo+bestaudio/best',
-                'merge_output_format': 'mp4',
-                'outtmpl': f'{klasor}/%(title)s.%(ext)s',
-                'noplaylist': False,
-                'progress_hooks': [self.progress_hook],
-                'quiet': True,
-                'no_warnings': True,
-            }
-
-    try:
-        status_label.config(text="İndirme başladı, lütfen bekleyin...", fg="blue")
-        root.update()
+        self.title("Aethel Media Downloader")
+        self.geometry("750x550")
+        self.minsize(700, 500)
         
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([url])
+        self.setup_ui()
+        self.download_dir = os.path.expanduser("~/Downloads")
+
+    def setup_ui(self):
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+
+        # Ana Kart
+        self.main_frame = ctk.CTkFrame(self, corner_radius=20, fg_color="#050a06")
+        self.main_frame.grid(row=0, column=0, padx=30, pady=30, sticky="nsew")
+        self.main_frame.grid_columnconfigure(0, weight=1)
+
+        # Başlık
+        self.title_lbl = ctk.CTkLabel(self.main_frame, text="Aethel", font=ctk.CTkFont(size=32, weight="bold"), text_color="#10b981")
+        self.title_lbl.pack(pady=(30, 5))
+        
+        self.sub_lbl = ctk.CTkLabel(self.main_frame, text="Doğanın Sessiz Gücüyle İndirin", font=ctk.CTkFont(size=14), text_color="gray")
+        self.sub_lbl.pack(pady=(0, 30))
+
+        # URL Girişi
+        self.url_entry = ctk.CTkEntry(self.main_frame, placeholder_text="YouTube Bağlantısını Buraya Bırakın...", 
+                                     height=50, width=500, corner_radius=12, fg_color="#0a1a0d", border_color="#1a3a1d")
+        self.url_entry.pack(pady=10)
+
+        # Format ve Konum
+        self.opt_frame = ctk.CTkFrame(self.main_frame, fg_color="transparent")
+        self.opt_frame.pack(pady=20)
+        
+        self.fmt_var = ctk.StringVar(value="MP3")
+        self.fmt_btn = ctk.CTkSegmentedButton(self.opt_frame, values=["MP3", "MP4"], variable=self.fmt_var, height=40, width=200)
+        self.fmt_btn.pack(side="left", padx=10)
+        
+        self.folder_btn = ctk.CTkButton(self.opt_frame, text="📁 Klasör Seç", command=self.select_folder, height=40, fg_color="#1a3a1d", hover_color="#2d5a27")
+        self.folder_btn.pack(side="left", padx=10)
+
+        # Progress
+        self.prog_bar = ctk.CTkProgressBar(self.main_frame, width=500, height=12, corner_radius=6)
+        self.prog_bar.pack(pady=(30, 10))
+        self.prog_bar.set(0)
+        
+        self.status_lbl = ctk.CTkLabel(self.main_frame, text="Hazır", font=ctk.CTkFont(size=12, slant="italic"), text_color="gray")
+        self.status_lbl.pack()
+
+        # Başlat
+        self.start_btn = ctk.CTkButton(self.main_frame, text="FİLİZLENDİRMEYİ BAŞLAT", command=self.start_download, 
+                                      height=60, width=300, font=ctk.CTkFont(size=16, weight="bold"))
+        self.start_btn.pack(pady=40)
+
+    def select_folder(self):
+        path = filedialog.askdirectory()
+        if path: self.download_dir = path
+
+    def progress_hook(self, d):
+        if d['status'] == 'downloading':
+            p_str = re.sub(r'\x1b\[[0-9;]*m', '', d.get('_percent_str', '0%')).strip()
+            try:
+                p_float = float(p_str.replace('%', '')) / 100.0
+                self.after(0, self.prog_bar.set, p_float)
+                self.after(0, self.status_lbl.configure, text=f"İndiriliyor: {p_str} | Hız: {d.get('_speed_str', 'N/A')}")
+            except: pass
+        elif d['status'] == 'finished':
+            self.after(0, self.status_lbl.configure, text="Dönüştürülüyor...")
+
+    def start_download(self):
+        url = self.url_entry.get().strip()
+        if not url: return messagebox.showerror("Hata", "URL gerekli!")
+        
+        self.start_btn.configure(state="disabled", text="BÜYÜYOR...")
+        threading.Thread(target=self.run_dl, args=(url, self.fmt_var.get()), daemon=True).start()
+
+    def run_dl(self, url, fmt):
+        opts = {
+            'outtmpl': f'{self.download_dir}/%(title)s.%(ext)s',
+            'quiet': True, 'progress_hooks': [self.progress_hook]
+        }
+        if fmt == "MP3":
+            opts.update({'format': 'bestaudio/best', 'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '320'}]})
+        else:
+            opts.update({'format': 'bestvideo+bestaudio/best', 'merge_output_format': 'mp4'})
             
-        status_label.config(text="İşlem başarıyla tamamlandı!", fg="green")
-        messagebox.showinfo("Başarılı", "Tüm liste MP3 olarak indirildi.")
-    except Exception as e:
-        status_label.config(text="Bir hata oluştu!", fg="red")
-        messagebox.showerror("Hata", str(e))
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                ydl.download([url])
+            self.after(0, messagebox.showinfo, "Başarılı", "İndirme tamamlandı!")
+        except Exception as e:
+            self.after(0, messagebox.showerror, "Hata", str(e))
+        finally:
+            self.after(0, self.reset_ui)
 
-def klasor_sec():
-    selected_folder = filedialog.askdirectory()
-    if selected_folder:
-        folder_path.set(selected_folder)
+    def reset_ui(self):
+        self.start_btn.configure(state="normal", text="FİLİZLENDİRMEYİ BAŞLAT")
+        self.prog_bar.set(0)
+        self.status_lbl.configure(text="Hazır")
 
-# Arayüz Ayarları
-root = tk.Tk()
-root.title("Cortex MP3 Downloader")
-root.geometry("500x300")
-
-folder_path = tk.StringVar()
-
-# Link Girişi
-tk.Label(root, text="YouTube Playlist Linki:", font=("Arial", 10, "bold")).pack(pady=10)
-url_entry = tk.Entry(root, width=50)
-url_entry.pack(pady=5)
-
-# Klasör Seçimi
-tk.Button(root, text="İndirilecek Klasörü Seç", command=klasor_sec).pack(pady=10)
-tk.Label(root, textvariable=folder_path, fg="gray").pack()
-
-# İndirme Butonu
-tk.Button(root, text="İNDİRMEYİ BAŞLAT", command=indir, bg="black", fg="white", height=2, width=20).pack(pady=20)
-
-# Durum Bilgisi
-status_label = tk.Label(root, text="")
-status_label.pack()
-
-root.mainloop()
+if __name__ == "__main__":
+    app = AethelDesktop()
+    app.mainloop()
