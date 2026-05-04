@@ -86,7 +86,7 @@ def build():
         loc = f"https://sent99027-a11y.github.io/Aethel/{'' if lang_code == 'en' else lang_code + '/'}"
         sitemap.append(f"  <url><loc>{loc}</loc><priority>{'1.0' if lang_code == 'en' else '0.8'}</priority></url>")
     sitemap.append('</urlset>')
-    with open(os.path.join(output_dir, 'sitemap.xml'), 'w') as f:
+    with open(os.path.join(output_dir, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(sitemap))
     print("Generated sitemap.xml")
 

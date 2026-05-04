@@ -2,6 +2,7 @@ import os
 import threading
 import time
 from flask import Flask, request, jsonify, render_template, make_response, send_file
+from flask_cors import CORS
 import shutil
 
 from config import Config
@@ -10,6 +11,7 @@ from core import i18n, dl_manager, social, logger
 
 app = Flask(__name__)
 app.config.from_object(Config)
+CORS(app) # Tüm domainlerden gelen isteklere izin ver (GitHub Pages için gerekli)
 
 @app.route('/')
 def index():
